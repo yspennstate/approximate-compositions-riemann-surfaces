@@ -1,0 +1,530 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,array,longtable,booktabs}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Approximate compositions of holomorphic functions on Riemann surfaces}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School
+of Computer Science and Engineering, The Hebrew University of Jerusalem,
+Jerusalem, Israel. Work done while in research partnership with Axia
+(BRAG Research Partnership).}
+\date{December 2026}
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{abstract}
+Let $U_R$ and $Y_R$ be holomorphic functions on a Riemann surface and $V_R$ holomorphic
+functions on large disks, normalized at one point. Suppose that on a small disk $|U_R|\le1$ and $V_R(U_R)$
+agrees with $Y_R$ up to $e^{-\gamma R}$, and that $Y_R$ is bounded by a sublinear
+function of $M$ on the component of $\{|U_R|<M\}$ which contains the
+center of the disk. We prove that $U_R$ stays bounded on every compact set, and that the
+agreement remains exponentially accurate there, if
+$\log|U_R|\cdot\log|V_R|=o(R)$ on compact sets. Both
+hypotheses are sharp. The conclusion fails for linear bounds on $Y_R$, and it
+fails if $o(R)$ is replaced by $O(R)$, in both cases with $V_R(z)=z$ on the
+plane. The proof averages Jensen's formula over targets whose moduli are
+distributed uniformly on a logarithmic scale.
+\end{abstract}
+
+\maketitle
+\thispagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{def:entire}Let $h$ and $g$ be entire functions with $h(0)=0$, and write
+\phantomsection\label{def:maxmod}$m(r,f)=\max_{|z|=r}|f(z)|$. P\'olya~\cite{Polya} proved that
+\[
+ m(r,g\circ h)\geq m\big(\kappa_0\,m(r/2,h),g\big)
+\]
+with an absolute constant \phantomsection\label{def:polya}$\kappa_0>0$. Since
+$m(\rho,g)\geq\rho\,|g'(0)|$, a bound for $g\circ h$ on a disk bounds the
+inner function on the disk of half the radius as soon as $g'(0)$ is not small.
+We study compositions which are known only approximately and only near one
+point. All functions depend on a large parameter $R$. The composition $V_R(U_R)$ is
+exponentially close to a third function $Y_R$ on a small disk, and a bound for
+$Y_R$ is available only where $U_R$ itself is not large.
+We ask when $U_R$ remains bounded on compact sets.
+
+P\'olya's proof \cite{Polya} finds a large circle in the image of a disk under $h$ and
+uses the bound for $g\circ h$ on that whole disk. The inequality in \cite{Polya} does not give
+an answer here, because the composition is not known to be bounded, or even close to
+$Y_R$, on a disk given in advance. The bound for $Y_R$ holds on a set which depends on $U_R$.
+
+\phantomsection\label{def:surface}Let $X$ be a connected noncompact Riemann surface. Fix a point $o\in X$ and a holomorphic coordinate
+$J$ on a neighborhood of $o$ with $J(o)=0$. \phantomsection\label{def:prime}A prime denotes the derivative in this coordinate
+for functions near $o$ and the complex derivative for functions on the plane $\mathbb C$.
+\phantomsection\label{def:functions}For large $R$ let $U_R,Y_R$ be holomorphic functions on domains in $X$ that eventually contain
+every compact subset of $X$, and let $V_R$ be holomorphic on disks centered at zero whose
+radii tend to infinity. \phantomsection\label{def:eventually}Here and below, eventually means for all sufficiently large $R$.
+Write \phantomsection\label{def:disk}$D_M=\{z\in\mathbb C:|z|\leq M\}$, and
+\phantomsection\label{def:norm}$\|f\|_K=\sup_K|f|$ for a function $f$ on a set $K$. We use
+\phantomsection\label{def:logplus}$\log^+x=\max\{0,\log x\}$. \phantomsection\label{def:initial}Let $I$ be a closed disk of positive radius centered at $o$ in the
+coordinate $J$. \phantomsection\label{def:component}For a relatively compact connected domain $W\subset X$ with smooth boundary which contains
+$I$, let $\Omega_R(W,M)$ be the connected component containing $o$ of
+\[
+ \{z\in W:|U_R(z)|<M\}.
+\]
+
+\begin{theorem}\label{thm:main}
+Suppose that $U_R(o)=V_R(0)=0$, that $U_R'(o)\to1$ and $V_R'(0)\to1$, and that for some
+\phantomsection\label{def:gamma}$\gamma>0$ eventually
+\begin{equation}\label{eq:initial}
+ \|U_R\|_I\leq1,\qquad \|V_R(U_R)-Y_R\|_I\leq e^{-\gamma R}.
+\end{equation}
+Suppose that for every compact $K\subset X$ and every $M>0$
+\begin{equation}\label{eq:growth}
+ \big(1+\log^+\|U_R\|_K\big)\big(1+\log^+\|V_R\|_{D_M}\big)=o(R)
+ \qquad(R\to\infty).
+\end{equation}
+Suppose finally that for every $W$ as above there is a function
+\phantomsection\label{def:beta}$\beta_W\colon(0,\infty)\to(0,\infty)$ with
+\begin{equation}\label{eq:sublinear}
+ \liminf_{M\to\infty}\frac{\beta_W(M)}M=0,
+\end{equation}
+such that for every fixed $M\geq2$ eventually $|Y_R|\leq\beta_W(M)$ on $\Omega_R(W,M)$.
+
+Then for every compact $K\subset X$ the norms $\|U_R\|_K$ are eventually bounded, and
+there is a constant \phantomsection\label{def:rate}$c_K>0$ such that eventually
+\begin{equation}\label{eq:conclusion}
+ \|V_R(U_R)-Y_R\|_K\leq e^{-c_KR}.
+\end{equation}
+\end{theorem}
+
+In the last hypothesis the domain is fixed first, then the height $M$, and the bound is required only for large
+$R$. Nothing is assumed about the other components of $\{|U_R|<M\}$.
+The surface may or may not carry a Green function. The two quantitative hypotheses are sharp.
+
+\begin{proposition}\label{prop:sharp}
+Let $X=\mathbb C$, $o=0$ and $V_R(z)=z$. The conclusion of Theorem~\ref{thm:main} that $\|U_R\|_K$ is eventually bounded fails
+\begin{enumerate}
+\item for suitable $U_R,Y_R$ satisfying all the hypotheses except that
+\eqref{eq:sublinear} is replaced by $\beta_W(M)=M$,
+\item for suitable $U_R,Y_R$ satisfying all the hypotheses except that $o(R)$ in \eqref{eq:growth} is
+replaced by $O(R)$. In this case $\beta_W$ can be taken constant.
+\end{enumerate}
+\end{proposition}
+
+We describe the proof. If the first conclusion fails, there are points $p_R$ in a compact set at which
+$U_R$ is unbounded. We fix a domain $W$ containing these points and compare two
+estimates for the component $\Omega$ of $\{|U_R|<s\}$ in $W$ which contains $o$, where $s$ is a
+large height. The boundary of $\Omega$ consists of an inner
+portion on which $|U_R|=s$ and an outer portion \phantomsection\label{def:gammapart}$\Gamma\subset\partial W$. Let
+\phantomsection\label{def:omega}$\omega$ be the harmonic measure of $\Omega$ seen from $o$.
+Since $|U_R|$ exceeds $s$ on a connected set of definite size, the inner portion has
+harmonic measure at least a constant $c_W>0$ which does not depend on $s$ or $R$. This is
+Lemma~\ref{lem:lower}.
+
+The second estimate bounds the same quantity from above. A point $a$ with $|a|<s$ at which $|V_R(a)|$
+exceeds the bound for $Y_R$ can be a value of $U_R$ in $\Omega$ only where the approximation has
+already failed, and by the two-constants theorem such points lie very close to the boundary of $\Omega$.
+Jensen's formula then says that the image of $\omega|_\Gamma$ under $U_R$ has nearly the same logarithmic potential at $a$ as
+the unit mass at zero. By Cauchy's estimate there are such points $a$ on every circle $|a|=v$ with
+\phantomsection\label{def:rho}$\varrho<v<s$, where $\varrho$ is sublinear in $s$. We integrate over these points
+with respect to $dv/v$. With \phantomsection\label{def:ell}$\Lambda=\log(s/\varrho)$ this gives
+\begin{equation}\label{eq:preview}
+ 1-\omega(\Gamma)\leq\frac{2\pi^2}{3\Lambda^2}+o(1).
+\end{equation}
+Here $\Lambda$ can be made large by \eqref{eq:sublinear}, and the
+two estimates contradict each other. The logarithmic average replaces the large circle in the argument of \cite{Polya}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw (0,0) ellipse (4.6 and 2.2);
+ \node at (3.75,1.8) {$W$};
+ \draw[thick] (-0.956,2.152) .. controls (-0.4,1.2) and (1.4,1.1) .. (1.6,0)
+    .. controls (1.5,-1.1) and (-0.6,-1.0) .. (-1.421,-2.092);
+ \draw[line width=2pt] (0,0) ++(102:4.6 and 2.2) arc (102:252:4.6 and 2.2);
+ \fill (-1.8,0) circle (1.6pt) node[below]{$o$};
+ \draw (-1.8,0) circle (0.55); \node at (-1.05,0.5) {$I$};
+ \fill (2.7,0) circle (1.6pt) node[right]{$p_R$};
+ \node at (-0.2,0) {$\Omega$}; \node at (-4.9,0.6) {$\Gamma$};
+ \node at (1.45,1.35) {$|U_R|=s$};
+\end{tikzpicture}
+\caption{The component $\Omega$. The outer portion $\Gamma$ of its boundary is
+drawn thick. At $p_R$ the modulus of $U_R$ exceeds $s$.}
+\label{fig:domain}
+\end{figure}
+
+\section{Notation and two standard facts}\label{sec:prelim}
+
+We often write \phantomsection\label{def:short}$U,V,Y$ for $U_R,V_R,Y_R$.
+For a relatively compact domain \phantomsection\label{def:domainG}$G\subset X$ whose boundary is nonempty and piecewise smooth, let
+\phantomsection\label{def:green}$g_G(y,z)$ be the Green function of $G$ with pole at $y$. It is positive, symmetric and vanishes for
+$z\in\partial G$, and $g_G(y,z)+\log|\xi(z)|$ is harmonic near $y$ for a coordinate $\xi$ centered at
+$y$. It increases with $G$. \phantomsection\label{def:gs}The Green function $g_s(\zeta,a)$ of the disk $\{|z|<s\}$ in the plane is
+\begin{equation}\label{eq:diskgreen}
+ g_s(\zeta,a)=\log\left|\frac{s^2-\overline a\zeta}{s(\zeta-a)}\right| .
+\end{equation}
+We refer to \cite{AS} for Green functions on Riemann surfaces and to \cite{Ransford} for
+subharmonic functions and harmonic measure in the plane.
+
+\begin{lemma}\label{lem:count}
+Let $W$ be as in Theorem~\ref{thm:main}, and let \phantomsection\label{def:B}$G$ be a relatively compact connected domain with smooth nonempty boundary which contains
+$\overline W$. There is a constant \phantomsection\label{def:C1}$C_1$, depending only on $W$ and $G$, such that for large $R$, every
+$M\geq2$ and every $a\in\mathbb C$ with $1\leq|a|\leq M$, the number of solutions of $U_R(z)=a$ in $\overline W$, counted with
+multiplicity, is at most $C_1(1+\log^+\|U_R\|_{\overline G}+\log M)$.
+\end{lemma}
+
+\begin{proof}
+Let \phantomsection\label{def:mult}$n_y$ be the multiplicity of a solution $y$. The function
+\[
+ \log\big(\|U\|_{\overline G}+M\big)-\log|U(z)-a|-\sum n_yg_G(y,z),
+\]
+where the sum is over the solutions in $\overline W$, is superharmonic in $G$ after removal of the
+singularities, and its lower limits at $\partial G$ are nonnegative. It is
+nonnegative by the minimum principle. At $z=o$ this gives
+$\sum n_yg_G(y,o)\leq\log(\|U\|_{\overline G}+M)$, because $U(o)=0$ and $|a|\geq1$. Finally $g_G(\cdot,o)$ is bounded below by
+a positive constant on $\overline W$.
+\end{proof}
+
+\begin{lemma}\label{lem:kernel}
+Let $0<\varrho<s$ and $\Lambda=\log(s/\varrho)$. For every $v\in(\varrho,s)$ let
+\phantomsection\label{def:sigma}$\sigma_v$ be a probability measure on the circle $|a|=v$, depending measurably on $v$, and define \phantomsection\label{def:Phi}$\Phi(\zeta)$ by
+\[
+ \Phi(\zeta)=\int_\varrho^s\int g_s(\zeta,a)\,d\sigma_v(a)\,\frac{dv}v .
+\]
+Then $\Phi(0)=\Lambda^2/2$ and $\Phi(\zeta)\leq\Lambda^2/2+\pi^2/3$ for $|\zeta|\leq s$.
+\end{lemma}
+\begin{proof}
+Since $g_s(0,a)=\log(s/|a|)$, the value at zero is $\int_0^\Lambda x\,dx$.
+Let $|\zeta|=u\in(0,s)$ and $|a|=v$. The square of the modulus in \eqref{eq:diskgreen} equals
+\[
+ 1+\frac{(s^2-u^2)(s^2-v^2)}{s^2(u^2+v^2-2\operatorname{Re}\overline a\zeta)} ,
+\]
+which is largest when $a$ and $\zeta$ have the same argument. With $x=\log(s/v)$ and $y=\log(s/u)$ we obtain
+\begin{equation}\label{eq:sinh}
+\begin{split}
+ g_s(\zeta,a)&\leq\log\frac{\sinh\frac{x+y}2}{\sinh\frac{|x-y|}2}
+ =\min(x,y)+\log\frac{1-e^{-(x+y)}}{1-e^{-|x-y|}}\\
+ &\leq\min(x,y)-\log\big(1-e^{-|x-y|}\big).
+\end{split}
+\end{equation}
+Integrate over $0<x<\Lambda$. The first term contributes at most $\Lambda^2/2$, and the
+second at most
+\[
+ -2\int_0^\infty\log(1-e^{-t})\,dt=2\sum_{n\geq1}\frac1{n^2}=\frac{\pi^2}3 .
+\]
+For $|\zeta|=s$ one has $\Phi(\zeta)=0$.
+\end{proof}
+
+\section{A lower bound for the inner harmonic measure}\label{sec:lower}
+
+Suppose that the first conclusion of Theorem~\ref{thm:main} fails. Then there are a sequence of
+parameters tending to infinity and points \phantomsection\label{def:points}$p_R\to p$ in $X$ with $|U_R(p_R)|\to\infty$. We
+work along this sequence. By \eqref{eq:initial} the point $p$ is not in the interior of $I$.
+\phantomsection\label{def:Q}Let $\xi$ be a holomorphic coordinate near $p$ with $\xi(p)=0$ which maps a neighborhood of $p$ onto a
+neighborhood of $\{|\xi|\leq r_3\}$, and let $Q=\{|\xi|<r_3\}$, where $r_3$ is so small that $o\notin\overline Q$. Fix
+\phantomsection\label{def:radii}$0<r_1<r_2<r_3$. Choose a domain $W$ as in Theorem~\ref{thm:main} which contains $\overline Q$ and $I$.
+
+Let $M\geq2$. \phantomsection\label{def:s}For each large $R$ choose $s\in(M,2M)$ which is a regular value of $|U|$ on a neighborhood of
+$\overline W$ and of its restriction to $\partial W$. This is possible by Sard's theorem. Put
+\phantomsection\label{def:Omega}$\Omega=\Omega_R(W,s)$ and $\Gamma=\partial\Omega\cap\partial W$. The boundary of $\Omega$ is
+piecewise smooth, and $|U|=s$ on $\partial\Omega\setminus\Gamma$. By \eqref{eq:initial} we have
+$I\subset\Omega$. Let $\omega$ be harmonic measure of $\Omega$ at $o$.
+
+\begin{lemma}\label{lem:lower}
+There is a constant \phantomsection\label{def:cW}$c_W>0$, depending only on $W$, $\xi$ and the radii, such that for every $M\geq2$
+eventually $1-\omega(\Gamma)\geq c_W$.
+\end{lemma}
+
+\begin{proof}
+Let \phantomsection\label{def:pfun}$q$ be the function on $W$ which is zero on $W\setminus\Omega$ and whose value at $z\in\Omega$ is the
+harmonic measure of $\Gamma$ in $\Omega$ seen from $z$. Thus $0\leq q\leq1$, and $q(o)=\omega(\Gamma)$. It is
+continuous on $W$, because the arcs of $\partial\Omega\setminus\Gamma$ are smooth and $q$ tends to zero
+there. It is harmonic on $\Omega$ and nonnegative, so it is subharmonic on $W$. The function
+$1-q$ is superharmonic and nonnegative on $W$, and equals one off $\Omega$.
+
+For large $R$ we have $|\xi(p_R)|<r_1$ and $|U(p_R)|>2M>s$. Let \phantomsection\label{def:A}$A$ be the component of
+$\{z\in Q:|U(z)|>s\}$ which contains $p_R$. If $\overline A$ were a compact subset of $Q$, then $|U|=s$ on
+$\partial A$, against the maximum principle. So $A$ is a connected open set which meets
+$\{|\xi|<r_1\}$ and comes arbitrarily close to $\partial Q$, and it meets every circle
+$|\xi|=\rho$ with $r_1\leq\rho\leq r_2$ in a nonempty relatively open set. Let
+\phantomsection\label{def:tau}$\tau_\rho$ be normalized arclength on this set, and put
+\[
+ \Psi(z)=\int_{r_1}^{r_2}\int g_Q(z,y)\,d\tau_\rho(y)\,d\rho .
+\]
+\phantomsection\label{def:Psi}In the coordinate $\xi$ the Green function $g_Q$ is \eqref{eq:diskgreen} with $s$ replaced by
+$r_3$. For $|\xi(z)|=u$ and $|\xi(y)|=\rho$ it is at most $\log(2r_3/|u-\rho|)$, so
+\[
+ \Psi\leq2\int_0^{r_3}\log\frac{2r_3}x\,dx=2r_3(1+\log2)
+\]
+on $Q$. On $\{|\xi|\leq r_1\}$ we have $\Psi\geq c>0$ with $c$ depending only on the radii,
+because $g_Q$ is bounded below by a positive constant on $\{|\xi|\leq r_1\}\times\{|\xi|\leq r_2\}$.
+The function $\Psi$ is harmonic on $Q\setminus\overline A$ and tends to zero at $\partial Q$.
+On $\overline A\cap Q$ we have $|U|\geq s$ and hence $1-q=1$. The minimum principle for the superharmonic function
+$1-q-\Psi/(2r_3(1+\log2))$ on $Q\setminus\overline A$ gives
+\[
+ 1-q\geq\frac{\Psi}{2r_3(1+\log2)}\quad\text{on }Q .
+\]
+Thus $1-q\geq c'>0$ on the disk \phantomsection\label{def:E1}$E=\{|\xi|\leq r_1\}$. Comparison with the harmonic function
+on $W\setminus E$ which equals one on $\partial E$ and zero on $\partial W$ bounds $1-q(o)$ below by
+$c'$ times its value at $o$, which is positive.
+\end{proof}
+
+\section{An upper bound and the proof of the theorem}\label{sec:upper}
+
+We keep the notation of Section~\ref{sec:lower}, so $W$ is fixed. Let $M\geq2$ and put
+\phantomsection\label{def:beta2}$\beta=\beta_W(2M)$. Since $\Omega\subset\Omega_R(W,2M)$, eventually
+$|Y|\leq\beta$ on $\Omega$. \phantomsection\label{def:TR}Write $\mathcal L_R=1+\log^+\|V\|_{D_{2M}}$ and
+\phantomsection\label{def:F}$F=V(U)-Y$, which is eventually holomorphic on a neighborhood of $\overline\Omega$.
+
+\begin{lemma}\label{lem:weights}
+Let \phantomsection\label{def:eps}$\varepsilon_R$ be the supremum, over all $a$ with $1\leq|a|<s$ and $|V(a)|>\beta+1$, of the sum \phantomsection\label{def:S}$S(a)$ given by
+\[
+ S(a)=\sum_{z\in\Omega,\ U(z)=a}n_z\,g_\Omega(o,z).
+\]
+Then $\varepsilon_R\to0$ for every fixed $M$.
+\end{lemma}
+\begin{proof}
+At a solution $z$ in the sum, $|F(z)|\geq|V(a)|-|Y(z)|>1$. Put
+\phantomsection\label{def:T}$T=1+\log(1+\beta)$. On $\Omega$ we have
+\[
+ |F|\leq e^{\mathcal L_R}+\beta\leq e^{T\mathcal L_R}.
+\]
+Let \phantomsection\label{def:D}$D$ be a closed disk about $o$ in the interior of $I$, and let \phantomsection\label{def:hfun}$h$ be the harmonic function on
+$\Omega\setminus D$ with boundary values one on $\partial D$ and zero on $\partial\Omega$. By
+\eqref{eq:initial} and the two-constants theorem
+\begin{equation}\label{eq:two}
+ \log|F|\leq T\mathcal L_R-\gamma Rh\quad\text{on }\Omega\setminus D,
+\end{equation}
+and $|F|<1$ on $D$. So $h(z)\leq T\mathcal L_R/(\gamma R)$ at every solution in the sum. By the maximum principle
+$g_\Omega(o,\cdot)\leq Hh$ on $\Omega\setminus D$, where \phantomsection\label{def:H}$H=\max_{\partial D}g_W(o,\cdot)$. With
+Lemma~\ref{lem:count},
+\[
+ S(a)\leq C_1\big(1+\log^+\|U\|_{\overline G}+\log2M\big)\,\frac{HT\mathcal L_R}{\gamma R}.
+\]
+The right side tends to zero by \eqref{eq:growth}.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+Put $\varrho=2(\beta+1)$ and suppose that $M>\varrho$. Then, with $\Lambda=\log(s/\varrho)$,
+\[
+ 1-\omega(\Gamma)\leq\frac{2\pi^2}{3\Lambda^2}+\frac{2\varepsilon_R}\Lambda
+\]
+for all sufficiently large $R$.
+\end{proposition}
+
+\begin{proof}
+Let $\varrho<v<s$. Cauchy's estimate for $V'(0)$ gives, for large $R$,
+\[
+ \max_{|a|=v}|V(a)|\geq v|V'(0)|>\frac v2>\beta+1 .
+\]
+So the open set \phantomsection\label{def:Eset}$\mathcal A=\{a:\varrho<|a|<s,\ |V(a)|>\beta+1\}$ meets the circle $|a|=v$ in a nonempty
+relatively open set. Let $\sigma_v$ be normalized arclength on this set and let $\Phi$ be as in
+Lemma~\ref{lem:kernel}.
+
+Let $a\in\mathcal A$ with $a\notin U(\partial\Omega)$. The function
+\[
+ g_s(U(z),a)-\sum_{y\in\Omega,\ U(y)=a}n_yg_\Omega(y,z)
+\]
+is harmonic in $z\in\Omega$ after removal of the singularities and continuous on
+$\overline\Omega$. Its boundary values are $g_s(U(z),a)$, which vanish where $|U|=s$. Its
+value at $o$ is therefore
+\begin{equation}\label{eq:jensen}
+ g_s(0,a)-S(a)=\int_\Gamma g_s(U(z),a)\,d\omega(z).
+\end{equation}
+The set $U(\partial\Omega)$ has area zero, since $\partial\Omega$ is a finite union of smooth arcs.
+Hence \eqref{eq:jensen} holds for almost every $v$ and $\sigma_v$-almost every $a$. We integrate it with respect to
+$d\sigma_v(a)\,dv/v$. All the terms are nonnegative, $S(a)\leq\varepsilon_R$ by
+Lemma~\ref{lem:weights}, and Lemma~\ref{lem:kernel} gives
+\[
+ \frac{\Lambda^2}2-\varepsilon_R\Lambda\leq\int_\Gamma\Phi(U)\,d\omega
+ \leq\Big(\frac{\Lambda^2}2+\frac{\pi^2}3\Big)\omega(\Gamma)
+ \leq\frac{\Lambda^2}2\,\omega(\Gamma)+\frac{\pi^2}3 .
+\]
+Division by $\Lambda^2/2$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that $\|U_R\|_K$ is not eventually bounded for some compact $K$, and take $W$ and $c_W$ from
+Section~\ref{sec:lower}. By \eqref{eq:sublinear} we can choose $M\geq2$ so that
+$M/\varrho$, with $\varrho=2(\beta_W(2M)+1)$, is as large as we like. Choose it so that
+\[
+ \frac{2\pi^2}{3\log^2(M/\varrho)}<\frac{c_W}2 .
+\]
+Since $s>M$, Proposition~\ref{prop:upper} and Lemma~\ref{lem:weights} give
+$1-\omega(\Gamma)<c_W$ for large $R$, against Lemma~\ref{lem:lower}. This proves the first conclusion.
+
+For the second, let $K$ be compact and nonempty and choose a domain $W$ as in the theorem which contains $K$.
+By the first part there is $M\geq2$ with $\|U_R\|_{\overline W}<M$ eventually. Then
+$\Omega_R(W,M)=W$, so $|Y_R|\leq\beta_W(M)$ on $W$, and as in \eqref{eq:two}
+\[
+ \log|F|\leq\big(1+\log(1+\beta_W(M))\big)\big(1+\log^+\|V_R\|_{D_M}\big)-\gamma Rh_W
+ \quad\text{on }W\setminus D,
+\]
+where \phantomsection\label{def:hW}$h_W$ is the harmonic function on $W\setminus D$ with boundary values one on $\partial D$ and zero on $\partial W$. The
+first term on the right is $o(R)$ by \eqref{eq:growth}, and $h_W$ has a positive minimum on $K\setminus D$. On
+$D$ the estimate is \eqref{eq:initial}.
+\end{proof}
+
+\section{Sharpness}\label{sec:sharp}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+Take $J(z)=z$ and $I=\{|z|\leq1/2\}$. For the first part let
+\phantomsection\label{def:floor}$\lfloor x\rfloor$ denote the integer part and put
+\[
+ U_R(z)=Y_R(z)=z+z^{2+\lfloor\log R\rfloor}.
+\]
+Then $|U_R|\leq3/4$ on $I$, and $\log^+\|U_R\|_K=O_K(\log R)$, so \eqref{eq:growth} holds. On
+$\{|U_R|<M\}$ we have $|Y_R|<M$. But $U_R(2)\to\infty$.
+
+For the second part put
+\[
+ U_R(z)=z+e^{-R}\big(e^{Rz}-1\big),\qquad Y_R(z)=z .
+\]
+Then $U_R(0)=0$ and $U_R'(0)=1+Re^{-R}\to1$. On $I$ we have
+$|U_R-Y_R|\leq2e^{-R/2}\leq e^{-R/4}$ and $|U_R|\leq1$ for large $R$. Moreover $\log^+\|U_R\|_K=O_K(R)$, and
+$|Y_R|\leq\sup_W|z|$ on $W$, independently of $M$. But $U_R(2)=2+e^R-e^{-R}\to\infty$.
+\end{proof}
+
+In the second example $V_R(U_R)-Y_R$ tends to zero uniformly on compact subsets of the half-plane
+$\operatorname{Re}z<1$, while $|U_R(z)|\to\infty$ at every point with $\operatorname{Re}z>1$.
+
+\section*{Acknowledgments}
+The project used Math Brain~\cite{MathBrainRepo,MathBrainPaper}
+and the Brain framework~\cite{BrainFramework} to organize the written results
+and the records of mathematical checks. Claude (Anthropic) and Codex (OpenAI)
+were used as described in the declaration below. The Math Brain research
+atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+The proofs use no data and no computation. The source of the paper is available at
+\url{https://github.com/yspennstate/approximate-compositions-riemann-surfaces}. The research
+method is documented in the Math Brain repository at
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant
+agreement No.~101041711). It was also supported by Convex Nexus Capital, by
+the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role
+at Convex Nexus Capital. Convex Nexus Capital is included in the funding
+declaration.
+
+\section*{\large Declaration of generative AI use}
+The paper starts from the question which P\'olya's inequality~\cite{Polya} answers
+for exact compositions of entire functions.
+OpenAI Codex agents using GPT-6.3 Astra at high reasoning effort prepared the theorem for finite covers of punctured planes, under stronger growth
+hypotheses, with the comparison of Green weights in Section~\ref{sec:upper} and the first example in
+Section~\ref{sec:sharp}, from an argument written earlier in the same research program. Claude Opus~5.6 (Anthropic) proved the theorem for
+all Riemann surfaces, with the logarithmic average, the lower bound for the harmonic measure and
+the second example, and wrote the text. No computation enters the proofs, and no formal proof
+assistant was used.
+The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{AS}
+L.~V.~Ahlfors and L.~Sario,
+\emph{Riemann surfaces}, Princeton Mathematical Series 26,
+Princeton University Press, 1960.
+
+\bibitem{Polya}
+G.~P\'olya,
+\emph{On an integral function of an integral function},
+J. London Math. Soc. \textbf{1} (1926), no.~1, 12--15,
+\href{https://doi.org/10.1112/jlms/s1-1.1.12}{doi:10.1112/jlms/s1-1.1.12}.
+
+\bibitem{Ransford}
+T.~Ransford,
+\emph{Potential theory in the complex plane},
+Cambridge University Press, 1995,
+\href{https://doi.org/10.1017/CBO9780511623776}{doi:10.1017/CBO9780511623776}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math research brain}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent
+mathematical research}, 2026,
+\url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+
+{\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}%
+>{\raggedright\arraybackslash}p{0.43\textwidth}%
+>{\raggedright\arraybackslash}p{0.135\textwidth}%
+>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+$h,g$ & Entire functions in P\'olya's inequality & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:entire]{page~\pageref*{def:entire}}\\[4pt]
+$m(r,f)$ & Maximum modulus on the circle of radius $r$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:maxmod]{page~\pageref*{def:maxmod}}\\[4pt]
+$\kappa_0$ & Absolute constant in P\'olya's inequality & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:polya]{page~\pageref*{def:polya}}\\[4pt]
+$X,o,J$ & Riemann surface, base point and local coordinate at the base point & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:surface]{page~\pageref*{def:surface}}\\[4pt]
+$'$, $\mathbb C$ & Derivative in the coordinate $J$ or in the plane, and the complex plane & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:prime]{page~\pageref*{def:prime}}\\[4pt]
+$R,U_R,Y_R,V_R$ & Large parameter, inner functions, approximated functions and outer functions & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:functions]{page~\pageref*{def:functions}}\\[4pt]
+eventually & For all sufficiently large $R$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:eventually]{page~\pageref*{def:eventually}}\\[4pt]
+$D_M,M$ & Closed disk about zero and its radius, also used as a height & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:disk]{page~\pageref*{def:disk}}\\[4pt]
+$\|f\|_K$ & Supremum of the modulus of $f$ on the set $K$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:norm]{page~\pageref*{def:norm}}\\[4pt]
+$\log^+x$ & Nonnegative part of the logarithm & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:logplus]{page~\pageref*{def:logplus}}\\[4pt]
+$I$ & Closed disk about $o$ on which the approximation is given & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:initial]{page~\pageref*{def:initial}}\\[4pt]
+$W,\Omega_R(W,M)$ & Relatively compact domain and the component of the sublevel set containing $o$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:component]{page~\pageref*{def:component}}\\[4pt]
+$\gamma$ & Exponential rate of the given approximation & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:gamma]{page~\pageref*{def:gamma}}\\[4pt]
+$\beta_W$ & Bound for $Y_R$ as a function of the height & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:beta]{page~\pageref*{def:beta}}\\[4pt]
+$c_K$ & Exponential rate on a compact set & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:rate]{page~\pageref*{def:rate}}\\[4pt]
+$\Gamma$ & Part of the boundary of $\Omega$ on the boundary of $W$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:gammapart]{page~\pageref*{def:gammapart}}\\[4pt]
+$\omega$ & Harmonic measure of $\Omega$ at $o$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:omega]{page~\pageref*{def:omega}}\\[4pt]
+$\varrho$ & Lower end of the range of moduli of the targets & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:rho]{page~\pageref*{def:rho}}\\[4pt]
+$\Lambda$ & Logarithm of $s/\varrho$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:ell]{page~\pageref*{def:ell}}\\[4pt]
+$U,V,Y$ & The functions with the parameter suppressed & \hyperref[sec:prelim]{Section~\ref*{sec:prelim}} & \hyperref[def:short]{page~\pageref*{def:short}}\\[4pt]
+$G$ & Relatively compact domain with boundary & \hyperref[sec:prelim]{Section~\ref*{sec:prelim}} & \hyperref[def:domainG]{page~\pageref*{def:domainG}}\\[4pt]
+$g_G(y,z)$ & Green function of the domain $G$ with pole $y$ & \hyperref[sec:prelim]{Section~\ref*{sec:prelim}} & \hyperref[def:green]{page~\pageref*{def:green}}\\[4pt]
+$g_s(\zeta,a)$ & Green function of the disk of radius $s$ & \hyperref[sec:prelim]{Section~\ref*{sec:prelim}} & \hyperref[def:gs]{page~\pageref*{def:gs}}\\[4pt]
+$C_1$ & Constant in the count of solutions & \hyperref[sec:prelim]{Section~\ref*{sec:prelim}} & \hyperref[def:C1]{page~\pageref*{def:C1}}\\[4pt]
+$n_y$ & Multiplicity of a solution & \hyperref[sec:prelim]{Section~\ref*{sec:prelim}} & \hyperref[def:mult]{page~\pageref*{def:mult}}\\[4pt]
+$\sigma_v$ & Probability measure on the circle of radius $v$ & \hyperref[sec:prelim]{Section~\ref*{sec:prelim}} & \hyperref[def:sigma]{page~\pageref*{def:sigma}}\\[4pt]
+$\Phi$ & Logarithmic average of Green functions of the disk & \hyperref[sec:prelim]{Section~\ref*{sec:prelim}} & \hyperref[def:Phi]{page~\pageref*{def:Phi}}\\[4pt]
+$p_R,p$ & Points at which $U_R$ is unbounded and their limit & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:points]{page~\pageref*{def:points}}\\[4pt]
+$\xi,Q$ & Local coordinate at $p$ and a coordinate disk & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:Q]{page~\pageref*{def:Q}}\\[4pt]
+$r_1,r_2,r_3$ & Radii in the coordinate $\xi$ & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:radii]{page~\pageref*{def:radii}}\\[4pt]
+$s$ & Regular height between $M$ and $2M$ & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:s]{page~\pageref*{def:s}}\\[4pt]
+$\Omega$ & Component containing $o$ at the height $s$ & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:Omega]{page~\pageref*{def:Omega}}\\[4pt]
+$c_W$ & Lower bound for the harmonic measure of the inner boundary & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:cW]{page~\pageref*{def:cW}}\\[4pt]
+$q$ & Harmonic measure of $\Gamma$ as a function of the base point, extended by zero & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:pfun]{page~\pageref*{def:pfun}}\\[4pt]
+$A$ & Connected set near $p$ on which $|U|>s$ & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:A]{page~\pageref*{def:A}}\\[4pt]
+$\tau_\rho$ & Normalized arclength on the part of a circle inside $A$ & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:tau]{page~\pageref*{def:tau}}\\[4pt]
+$\Psi$ & Average of Green functions of $Q$ over $A$ & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:Psi]{page~\pageref*{def:Psi}}\\[4pt]
+$E$ & Coordinate disk of radius $r_1$ & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[def:E1]{page~\pageref*{def:E1}}\\[4pt]
+$\beta$ & The number $\beta_W(2M)$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:beta2]{page~\pageref*{def:beta2}}\\[4pt]
+$\mathcal L_R$ & One plus the logarithm of the norm of $V$ on $D_{2M}$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:TR]{page~\pageref*{def:TR}}\\[4pt]
+$F$ & Error $V(U)-Y$ of the approximation & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:F]{page~\pageref*{def:F}}\\[4pt]
+$\varepsilon_R$ & Largest Green weight of a target & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:eps]{page~\pageref*{def:eps}}\\[4pt]
+$S(a)$ & Sum of the Green weights of the solutions of $U=a$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:S]{page~\pageref*{def:S}}\\[4pt]
+$T$ & Constant in the bound for the error & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:T]{page~\pageref*{def:T}}\\[4pt]
+$D$ & Closed disk inside the interior of $I$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:D]{page~\pageref*{def:D}}\\[4pt]
+$h$ & Harmonic measure of the inner disk in $\Omega$ without $D$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:hfun]{page~\pageref*{def:hfun}}\\[4pt]
+$H$ & Maximum of the Green function of $W$ on the boundary of $D$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:H]{page~\pageref*{def:H}}\\[4pt]
+$\mathcal A$ & Open set of targets at which $V$ is large & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:Eset]{page~\pageref*{def:Eset}}\\[4pt]
+$h_W$ & Harmonic measure of the inner disk in $W$ without $D$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[def:hW]{page~\pageref*{def:hW}}\\[4pt]
+$\lfloor x\rfloor$ & Integer part of a real number & \hyperref[sec:sharp]{Section~\ref*{sec:sharp}} & \hyperref[def:floor]{page~\pageref*{def:floor}}\\[4pt]
+\bottomrule
+\end{longtable}
+}
+
+\end{document}

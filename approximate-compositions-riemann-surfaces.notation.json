@@ -1,0 +1,415 @@
+{
+  "labels": {
+    "def:A": [
+      "3",
+      "5",
+      "section*.36"
+    ],
+    "def:C1": [
+      "2.1",
+      "4",
+      "section*.25"
+    ],
+    "def:D": [
+      "4",
+      "6",
+      "section*.46"
+    ],
+    "def:E1": [
+      "3",
+      "6",
+      "section*.39"
+    ],
+    "def:Eset": [
+      "4",
+      "6",
+      "section*.49"
+    ],
+    "def:F": [
+      "4",
+      "6",
+      "section*.42"
+    ],
+    "def:H": [
+      "4",
+      "6",
+      "section*.48"
+    ],
+    "def:Omega": [
+      "3",
+      "5",
+      "section*.33"
+    ],
+    "def:Phi": [
+      "2.2",
+      "4",
+      "section*.28"
+    ],
+    "def:Psi": [
+      "3",
+      "5",
+      "section*.38"
+    ],
+    "def:Q": [
+      "3",
+      "5",
+      "section*.30"
+    ],
+    "def:S": [
+      "4.1",
+      "6",
+      "section*.44"
+    ],
+    "def:T": [
+      "4",
+      "6",
+      "section*.45"
+    ],
+    "def:TR": [
+      "4",
+      "6",
+      "section*.41"
+    ],
+    "def:beta": [
+      "1.1",
+      "2",
+      "section*.14"
+    ],
+    "def:beta2": [
+      "4",
+      "6",
+      "section*.40"
+    ],
+    "def:cW": [
+      "3.1",
+      "5",
+      "section*.34"
+    ],
+    "def:component": [
+      "1",
+      "2",
+      "section*.12"
+    ],
+    "def:disk": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "def:domainG": [
+      "2",
+      "3",
+      "section*.21"
+    ],
+    "def:ell": [
+      "1",
+      "3",
+      "section*.19"
+    ],
+    "def:entire": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:eps": [
+      "4.1",
+      "6",
+      "section*.43"
+    ],
+    "def:eventually": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "def:floor": [
+      "5",
+      "7",
+      "section*.51"
+    ],
+    "def:functions": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "def:gamma": [
+      "1.1",
+      "2",
+      "section*.13"
+    ],
+    "def:gammapart": [
+      "1",
+      "2",
+      "section*.16"
+    ],
+    "def:green": [
+      "2",
+      "3",
+      "section*.22"
+    ],
+    "def:gs": [
+      "2",
+      "3",
+      "section*.23"
+    ],
+    "def:hW": [
+      "4",
+      "7",
+      "section*.50"
+    ],
+    "def:hfun": [
+      "4",
+      "6",
+      "section*.47"
+    ],
+    "def:initial": [
+      "1",
+      "2",
+      "section*.11"
+    ],
+    "def:logplus": [
+      "1",
+      "2",
+      "section*.10"
+    ],
+    "def:maxmod": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:mult": [
+      "2",
+      "4",
+      "section*.26"
+    ],
+    "def:norm": [
+      "1",
+      "2",
+      "section*.9"
+    ],
+    "def:omega": [
+      "1",
+      "2",
+      "section*.17"
+    ],
+    "def:pfun": [
+      "3",
+      "5",
+      "section*.35"
+    ],
+    "def:points": [
+      "3",
+      "5",
+      "section*.29"
+    ],
+    "def:polya": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:prime": [
+      "1",
+      "1",
+      "section*.5"
+    ],
+    "def:radii": [
+      "3",
+      "5",
+      "section*.31"
+    ],
+    "def:rate": [
+      "1.1",
+      "2",
+      "section*.15"
+    ],
+    "def:rho": [
+      "1",
+      "3",
+      "section*.18"
+    ],
+    "def:s": [
+      "3",
+      "5",
+      "section*.32"
+    ],
+    "def:short": [
+      "2",
+      "3",
+      "section*.20"
+    ],
+    "def:sigma": [
+      "2.2",
+      "4",
+      "section*.27"
+    ],
+    "def:surface": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "def:tau": [
+      "3",
+      "5",
+      "section*.37"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:lower": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:prelim": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:sharp": [
+      "5",
+      "7",
+      "section.5"
+    ],
+    "sec:upper": [
+      "4",
+      "6",
+      "section.4"
+    ]
+  },
+  "pdf": "5def41ebe8f60699fe5247da831a731609b51e742e33d62045d3fee9521e77f8",
+  "review": {
+    "items": {
+      "70:O": {
+        "reason": "standard order notation with a constant bound",
+        "row": 0
+      },
+      "70:O_K": {
+        "reason": "standard order notation with a constant depending on K",
+        "row": 0
+      },
+      "70:U_R'": {
+        "reason": "derivative of the inner function at the base point",
+        "row": 6
+      },
+      "70:V'": {
+        "reason": "derivative of the outer function at zero",
+        "row": 20
+      },
+      "70:\\Lambda^2": {
+        "reason": "square of the logarithmic length Lambda",
+        "row": 19
+      },
+      "70:\\operatorname{Re}": {
+        "reason": "standard real part of a complex number",
+        "row": 0
+      },
+      "70:\\pi^2": {
+        "reason": "square of the usual circle constant",
+        "row": 0
+      },
+      "70:\\rho": {
+        "reason": "radius variable of a circle, local to each argument",
+        "row": 0
+      },
+      "70:c": {
+        "reason": "local variable introduced and used within one argument",
+        "row": 0
+      },
+      "70:c'": {
+        "reason": "local variable introduced and used within one argument",
+        "row": 0
+      },
+      "70:d": {
+        "reason": "differential in an integral over a real variable or measure",
+        "row": 0
+      },
+      "70:e^R": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{-(x+y)}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{-R/2}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{-R/4}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{-R}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{-\\gammaR}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{-c_KR}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{-t}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{-|x-y|}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{Rz}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{T\\mathcalL_R}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:e^{\\mathcalL_R}": {
+        "reason": "standard real exponential function of the displayed argument",
+        "row": 0
+      },
+      "70:g'": {
+        "reason": "derivative of the entire function g at zero",
+        "row": 1
+      },
+      "70:g_Q": {
+        "reason": "Green function of the coordinate disk Q",
+        "row": 22
+      },
+      "70:g_\\Omega": {
+        "reason": "Green function of the component Omega",
+        "row": 22
+      },
+      "70:s^2": {
+        "reason": "square of the regular height s",
+        "row": 31
+      },
+      "70:t": {
+        "reason": "local variable introduced and used within one argument",
+        "row": 0
+      },
+      "70:u": {
+        "reason": "local variable introduced and used within one argument",
+        "row": 0
+      },
+      "70:u^2": {
+        "reason": "local variable introduced and used within one argument",
+        "row": 0
+      },
+      "70:v": {
+        "reason": "local variable introduced and used within one argument",
+        "row": 0
+      },
+      "70:v^2": {
+        "reason": "local variable introduced and used within one argument",
+        "row": 0
+      }
+    },
+    "source": "1e6252aa0a2db23b947d9f52eb4b6f579e8fa6260a90d71509882292d54b13f3"
+  },
+  "source": "1e6252aa0a2db23b947d9f52eb4b6f579e8fa6260a90d71509882292d54b13f3",
+  "version": "1.0"
+}
